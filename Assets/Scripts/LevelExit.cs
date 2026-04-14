@@ -9,7 +9,26 @@ public class LevelExit : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            SceneManager.LoadScene(nextSceneName);
+            var collector = FindObjectOfType<ItemCollecter>();
+            if (collector != null)
+            {
+                if (collector.Collected < collector.TotalFruits)
+                {
+                    collector.ShowTemporaryMessage($"Level exit blocked: collected {collector.Collected}/{collector.TotalFruits} fruits.");
+                    return;
+                }
+            }
+
+            // Use TransitionManager when available so the spin transition runs.
+            if (TransitionManager.Instance != null)
+            {
+                TransitionManager.Instance.LoadScene(nextSceneName);
+            }
+            else
+            {
+                // Fallback if TransitionManager hasn't been created
+                SceneManager.LoadScene(nextSceneName);
+            }
         }
     }
 }

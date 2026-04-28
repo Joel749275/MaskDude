@@ -322219,7 +322219,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4224056451717198505, guid: ef19a89ae0e6c644d9ca00c133ca56c5, type: 3}
       propertyPath: jumpCooldown
-      value: 0.6
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4224056451717198505, guid: ef19a89ae0e6c644d9ca00c133ca56c5, type: 3}
       propertyPath: isWallSliding
@@ -322227,7 +322227,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4224056451717198505, guid: ef19a89ae0e6c644d9ca00c133ca56c5, type: 3}
       propertyPath: wallJumpCooldown
-      value: 0.6
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4224056451717198505, guid: ef19a89ae0e6c644d9ca00c133ca56c5, type: 3}
       propertyPath: wallLayer.m_Bits

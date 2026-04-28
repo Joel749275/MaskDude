@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using System.Collections;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -10,6 +11,10 @@ public class MainMenu : MonoBehaviour
     public string gameSceneName = "Level1";
     public GameObject optionsPanel;
     public Slider volumeSlider;
+
+    [Header("Music")]
+    [SerializeField] private AudioSource backgroundMusic;
+    [SerializeField] private float fadeDuration = 1f;
 
     private const string VolumeKey = "MasterVolume";
 
@@ -35,6 +40,26 @@ public class MainMenu : MonoBehaviour
 
     public void PlayGame()
     {
+        StartCoroutine(FadeAndLoad());
+    }
+
+    private IEnumerator FadeAndLoad()
+    {
+        // Fada ut musiken
+        if (backgroundMusic != null)
+        {
+            float startVolume = backgroundMusic.volume;
+            float t = 0f;
+            while (t < fadeDuration)
+            {
+                t += Time.deltaTime;
+                backgroundMusic.volume = Mathf.Lerp(startVolume, 0f, t / fadeDuration);
+                yield return null;
+            }
+            backgroundMusic.Stop();
+        }
+
+        // Byt scen med transition
         if (TransitionManager.Instance != null)
             TransitionManager.Instance.LoadScene(gameSceneName);
         else
